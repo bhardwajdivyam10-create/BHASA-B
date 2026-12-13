@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Runtime input reliability
+
+- Keep `input()` prompt output visible before reading standard input.
+- Report `R4003` when standard input reaches EOF instead of returning an empty string.
+- Add runtime regression checks for successful line input and standard-input EOF.
+- Document the standard-input EOF behavior.
+
 ## 0.1.0 - 2026-12-12
 
 ### Preview Release
@@ -52,3 +61,11 @@
   optional explicit signs, validates decimal digits, rejects empty/invalid/out-of-range
   strings with `R4001`, and passes runtime and source-to-BVM regressions.
 
+
+
+## Unreleased - Standard Input Prompt Fix
+
+- Fixed interactive `input()` execution so output queued by `print`/`println` is
+  flushed to the console before the VM waits for a line from standard input.
+- Added `input_calculator.bhasa` as a keyboard-input example using `input()` and
+  `to_integer()`.

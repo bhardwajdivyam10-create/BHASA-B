@@ -1580,10 +1580,23 @@ void install_core_native_functions(RuntimeNativeRegistry& registry) {
             return RuntimeValue::void_value();
         });
     add(RuntimeNativeId::CoreInput, 0, 0,
-        [](RuntimeHeap&, auto&, const auto&) {
+        [](RuntimeHeap&, auto& output, const auto&) {
+            // Output is normally collected by the VM and printed by the CLI
+            // after execution. Flush it before blocking for stdin so prompts
+            // are visible while the program is waiting for the user.
+            for (const auto& line : output) {
+                std::cout << line << '\n';
+            }
+            if (!output.empty()) {
+                std::cout.flush();
+                output.clear();
+            }
+
             std::string line;
             if (!std::getline(std::cin, line)) {
-                return RuntimeValue::string_value("");
+                throw RuntimeError(
+                    "R4003",
+                    "no input available on standard input (stdin reached EOF)");
             }
             return RuntimeValue::string_value(line);
         });

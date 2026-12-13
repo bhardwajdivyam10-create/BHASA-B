@@ -1,0 +1,11 @@
+module input_test
+
+use Core
+
+main
+  <|
+    println("Enter your name:")
+    bind username <- input()
+    println("Hello:")
+    show username
+  |>

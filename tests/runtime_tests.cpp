@@ -1,6 +1,7 @@
 #include "bhasa/runtime.hpp"
 
 #include <iostream>
+#include <sstream>
 #include <filesystem>
 #include <fstream>
 #include <limits>
@@ -310,6 +311,41 @@ int main() {
         bhasa::RuntimeNativeRegistry registry;
         bhasa::install_core_native_functions(registry);
         std::vector<std::string> output;
+
+        // Exercise CoreInput with a controlled stdin stream so keyboard input
+        // behavior is covered by the runtime test suite.
+        {
+            std::istringstream simulated_input("Divyam\n");
+            std::streambuf* previous_input = std::cin.rdbuf();
+            const std::ios::iostate previous_state = std::cin.rdstate();
+            std::cin.clear();
+            std::cin.rdbuf(simulated_input.rdbuf());
+            const auto entered = registry.invoke(
+                static_cast<std::uint32_t>(bhasa::RuntimeNativeId::CoreInput),
+                heap, output, {});
+            std::cin.rdbuf(previous_input);
+            std::cin.clear(previous_state);
+            expect(entered.kind() == bhasa::RuntimeValueKind::String &&
+                   entered.as_string().bytes() == "Divyam",
+                   "Core input reads a line from standard input");
+        }
+        {
+            std::istringstream empty_input;
+            std::streambuf* previous_input = std::cin.rdbuf();
+            const std::ios::iostate previous_state = std::cin.rdstate();
+            std::cin.clear();
+            std::cin.rdbuf(empty_input.rdbuf());
+            const bool eof_reported = has_error("R4003", [&] {
+                registry.invoke(
+                    static_cast<std::uint32_t>(bhasa::RuntimeNativeId::CoreInput),
+                    heap, output, {});
+            });
+            std::cin.rdbuf(previous_input);
+            std::cin.clear(previous_state);
+            expect(eof_reported,
+                   "Core input reports standard-input EOF clearly");
+        }
+
         auto integer = bhasa::RuntimeValue::integer_value(-4);
         auto math_abs = registry.invoke(
             static_cast<std::uint32_t>(bhasa::RuntimeNativeId::MathAbs),

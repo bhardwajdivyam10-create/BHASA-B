@@ -1,0 +1,16 @@
+module input_calculator
+
+use Core
+
+main
+  <|
+    println("===== BHASA-B CALCULATOR =====")
+    println("Enter first number:")
+    bind first: Integer <- to_integer(input())
+
+    println("Enter second number:")
+    bind second: Integer <- to_integer(input())
+
+    println("Sum:")
+    show first + second
+  |>

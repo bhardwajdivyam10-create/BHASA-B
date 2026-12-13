@@ -10,9 +10,9 @@ main
     println("Namaste! Main BHASA Bot hoon.")
     println("Exit ke liye bye likho.")
 
-    bind running: Boolean <- true
+    bind message: String <- ""
 
-    when running
+    while message != "bye"
       <|
         println("")
         println("You:")

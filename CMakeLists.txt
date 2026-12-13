@@ -33,6 +33,11 @@ add_executable(bhasa
 )
 target_link_libraries(bhasa PRIVATE bhasa_compiler)
 
+add_executable(bhasa-shell
+  tools/bhasa_shell.cpp
+)
+target_link_libraries(bhasa-shell PRIVATE bhasa_compiler)
+
 enable_testing()
 add_executable(lexer_tests
   tests/lexer_tests.cpp
@@ -88,7 +93,7 @@ add_executable(runtime_tests
 target_link_libraries(runtime_tests PRIVATE bhasa_compiler)
 add_test(NAME runtime_tests COMMAND runtime_tests)
 
-install(TARGETS bhasac bhasa bhasa_compiler
+install(TARGETS bhasac bhasa bhasa-shell bhasa_compiler
   RUNTIME DESTINATION bin
   ARCHIVE DESTINATION lib
 )

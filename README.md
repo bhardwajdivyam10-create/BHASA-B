@@ -1,60 +1,94 @@
-# BHASA B v0.1.0 Preview
+﻿# BHASA-B v0.2.1
 
-BHASA B is a native C++20 implementation of an original systems and data-flow
-programming language. It includes a lexer, parser, AST, semantic analyzer,
-static type checker, typed BAND-IR, optimizer, BBC bytecode compiler, and BVM
-runtime.
+**An independently designed programming language by Divyam Bhardwaj.**
 
-## Preview status
+BHASA-B is an early-stage general-purpose programming language implemented in C++20.
 
-This is a public Preview Release. The compiler and runtime are executable, but
-this preview is not a complete language ecosystem:
+## Architecture
 
-- Package manager, formatter, debugger, Language Server Protocol, and VS Code
-  extension are not included.
-- The compiler is not self-hosted.
-- Unicode case conversion is ASCII-only.
-- Standard-library array filtering and mapping with deed predicates is not
-  implemented.
-- The package manager and package registry are not implemented.
+- Lexer and Parser
+- Abstract Syntax Tree
+- Semantic Analysis
+- Static Type System
+- Typed BAND-IR
+- IR Optimizer
+- Bytecode Compiler
+- Bytecode Verification
+- BHASA Virtual Machine
+- Runtime and Collections
 
-## Quick start
+## Current capabilities
 
-On Windows, add the extracted `bin` directory to `PATH`, then run:
+- Typed variable declarations
+- Integer arithmetic
+- Conditions and loops
+- Functions and program structure
+- Strings and input/output
+- Arrays, Maps and Sets
+- Records
+- Bytecode generation and execution
+- Interactive shell
+- Calculator and rule-based chatbot examples
+
+## Quick Start
+
+Extract the Windows x64 release archive and open PowerShell in its directory.
+
+Run a source program:
 
 ```powershell
-bhasac --version
-bhasa --version
-bhasac compile examples\hello.bhasa
-bhasa run examples\hello.bbc
-bhasa run-source examples\hello.bhasa
+.\bhasa.exe run-source .\hello.bhasa
 ```
 
-The compiler and runtime commands produce native executable behavior from
-`.bhasa` source. They do not transpile BHASA B into Python or JavaScript.
+Start the interactive shell:
 
-## Commands
-
-```text
-bhasac lex file.bhasa
-bhasac parse file.bhasa
-bhasac check file.bhasa
-bhasac typecheck file.bhasa
-bhasac ir file.bhasa
-bhasac emit file.bhasa
-bhasac compile file.bhasa
-bhasac disasm file.bbc
-bhasac --version
-
-bhasa run file.bbc
-bhasa run-source file.bhasa
-bhasa --version
+```powershell
+.\bhasa-shell.exe
 ```
 
-## Examples
+Executable paths may differ depending on the release archive.
 
-- `examples/hello.bhasa` - basic deed call and repeat loop.
-- `examples/stdlib_demo.bhasa` - standard-library native calls.
+## Build from source
 
-See `docs\INSTALL.md`, `docs\STANDARD_LIBRARY.md`, `docs\BHASA_B_SPEC.md`,
-and `docs\TEST_REPORT.md` in the release archive.
+Requirements:
+
+- Windows 10/11
+- C++20 compiler (MSVC recommended)
+- CMake
+- Ninja
+
+Configure and build:
+
+```powershell
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+## Documentation
+
+- [Installation Guide](INSTALL.md)
+- [Architecture](ARCHITECTURE.md)
+- [Language Specification](BHASA_B_SPEC.md)
+- [Standard Library](STANDARD_LIBRARY.md)
+- [Changelog](CHANGELOG.md)
+
+## Current limitations
+
+BHASA-B is not yet self-hosted. Its compiler is implemented in C++20.
+
+A complete package manager, formatter, debugger, language server and mature standard library are still future goals.
+
+## Roadmap
+
+- v0.3: Standard library improvements
+- v0.4: Developer tools
+- v0.5: Package and module ecosystem
+- v1.0: Stable language release
+- Future: Self-hosting compiler
+
+## Creator
+
+**Designed and developed by Divyam Bhardwaj.**
+
+BHASA-B is an independently developed programming language project.
