@@ -653,7 +653,6 @@ IrBlock* IrLowerer::lower_statement(Statement& statement,
         function.blocks.push_back({exit, repeat->span, {}});
         return &function.blocks.back();
     } else if (auto while_statement = dynamic_cast<WhileStatement*>(&statement)) {
-        IrValue condition = lower_expression(*while_statement->condition, function, block);
         std::string header = new_block_name("while.header");
         std::string body = new_block_name("while.body");
         std::string exit = new_block_name("while.exit");
@@ -662,13 +661,20 @@ IrBlock* IrLowerer::lower_statement(Statement& statement,
             {{IrValueKind::Constant, header, 0, BType::primitive("String")}},
             new_register(BType::primitive("Void")), while_statement->span
         });
-        IrBlock header_block{header, while_statement->span, {
-            {IrOpcode::BranchTest, "while", {condition,
+
+        // A while condition must be evaluated on every trip through the
+        // header, not once before entering the loop. Otherwise the branch
+        // observes a stale register and may never terminate after locals change.
+        IrBlock header_block{header, while_statement->span, {}};
+        IrValue condition = lower_expression(
+            *while_statement->condition, function, header_block);
+        header_block.instructions.push_back({
+            IrOpcode::BranchTest, "while", {condition,
                 {IrValueKind::Constant, body, 0, BType::primitive("String")},
                 {IrValueKind::Constant, exit, 0, BType::primitive("String")}},
-             new_register(BType::primitive("Void")), while_statement->span}
-        }};
-        function.blocks.push_back(header_block);
+            new_register(BType::primitive("Void")), while_statement->span
+        });
+        function.blocks.push_back(std::move(header_block));
         function.blocks.push_back({body, while_statement->body ? while_statement->body->span : while_statement->span, {}});
         IrBlock* body_end = while_statement->body
             ? lower_band(*while_statement->body, function, function.blocks.back())

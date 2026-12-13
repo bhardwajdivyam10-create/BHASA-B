@@ -1,5 +1,6 @@
 #include "bhasa/optimizer.hpp"
 
+#include <algorithm>
 #include <charconv>
 #include <unordered_map>
 #include <unordered_set>

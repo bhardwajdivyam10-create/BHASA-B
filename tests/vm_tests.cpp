@@ -520,6 +520,35 @@ int main() {
 
     {
         SourceExecution execution = run_source(
+            "module while_iteration\n"
+            "main\n"
+            "  <|\n"
+            "    bind counter: Integer <- 0\n"
+            "    while counter < 3\n"
+            "      <|\n"
+            "        bind counter: Integer <- counter + 1\n"
+            "        show counter\n"
+            "      |>\n"
+            "    show 99\n"
+            "  |>\n");
+        print_source_error(execution);
+        expect(execution.succeeded, "source while loop execution");
+        expect(execution.output ==
+                   std::vector<std::string>{"1", "2", "3", "99"},
+               "while condition is reevaluated and execution resumes after loop");
+    }
+
+    {
+        SourceExecution execution = run_source(
+            "module while_initially_false\n"
+            "main <| while false <| show 1 |> show 2 |>\n");
+        print_source_error(execution);
+        expect(execution.succeeded, "source while loop initially false");
+        expect(execution.output == std::vector<std::string>{"2"},
+               "while initially false skips body and continues after loop");
+    }
+    {
+        SourceExecution execution = run_source(
             "module standard_library\n"
             "use Core\n"
             "use Math\n"
@@ -550,10 +579,17 @@ int main() {
         print_source_error(execution);
         expect(execution.succeeded,
                "standard library functions execute through source to BVM");
+#if defined(_WIN32)
+        const std::string expected_platform = "windows";
+#elif defined(__APPLE__)
+        const std::string expected_platform = "macos";
+#else
+        const std::string expected_platform = "linux";
+#endif
         expect(execution.output ==
                    std::vector<std::string>{
                        "5", "BHASA", "a b a", "a|b|c", "1",
-                       "true", "true", "true", "1", "windows",
+                       "true", "true", "true", "1", expected_platform,
                        "true", "true"},
                "Core, Math, Text, Collection and System source outputs");
     }
