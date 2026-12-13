@@ -1,0 +1,110 @@
+module lexer
+
+use Core
+use Text
+use Collections
+
+deed banner() -> String
+  <|
+    yield "============================================================"
+  |>
+
+main
+  <|
+    println("============================================================")
+    println("              BHASA B SELF-HOSTED COMPILER")
+    println("                    LEXER ENGINE v0.2")
+    println("============================================================")
+
+    println("")
+    println("[PHASE 1] SOURCE INITIALIZATION")
+    println("------------------------------------------------------------")
+
+    bind source: String <- "module calculator use Core use Math main bind first Integer bind second Integer bind result Integer first 25 second 15 result first + second println Calculator when first > second show first otherwise show second deed add a Integer b Integer yield a + b deed subtract a Integer b Integer yield a - b deed multiply a Integer b Integer yield a * b deed divide a Integer b Integer yield a / b module student use Core main bind name String bind age Integer bind marks Integer println Student Management bind total Integer bind average Decimal name Aarav age 15 marks 88 total 100 average 88.5 when marks >= 90 println Excellent otherwise println Good module collections use Collections main bind numbers Array Integer bind values Array Integer array_push numbers 10 array_push numbers 20 array_push numbers 30 array_sort numbers array_size numbers array_find numbers 20 array_remove numbers 10 module text_demo use Text main bind message String text_upper message text_lower message text_length message text_contains message hello text_find message hello text_slice message 0 5 text_replace message hello namaste text_split message space text_trim message text_compare message hello module filesystem use Filesystem main fs_write output.txt BHASA fs_read output.txt fs_exists output.txt fs_append output.txt Compiler fs_list folder module mathematics use Math main math_abs 25 math_sqrt 144 math_min 10 20 math_max 10 20 math_pow 2 3 math_floor 9 math_ceil 9 math_round 9 module testing use Testing main test_register lexer test_assert true test_report module random_demo use Random main random_seed 42 random_integer 1 100 random_decimal 1.0 10.0 module system_demo use System main system_platform time_now module final_demo use Core main println Lexer Completed"
+
+    println("SOURCE:")
+    show source
+
+    println("")
+    println("[PHASE 2] SOURCE MEASUREMENTS")
+    println("------------------------------------------------------------")
+
+    bind source_length: Integer <- text_length(source)
+    show source_length
+
+    println("")
+    println("[PHASE 3] TOKENIZATION")
+    println("------------------------------------------------------------")
+
+    bind tokens: Array<String> <- text_split(source, " ")
+    bind total_tokens: Integer <- array_size(tokens)
+
+    println("COMPLETE TOKEN ARRAY:")
+    show tokens
+
+    println("")
+    println("[PHASE 4] TOKEN STATISTICS")
+    println("------------------------------------------------------------")
+
+    println("Total tokens:")
+    show total_tokens
+
+    println("Source characters:")
+    show source_length
+
+    println("Contains module keyword:")
+    show text_contains(source, "module")
+
+    println("Contains main keyword:")
+    show text_contains(source, "main")
+
+    println("Contains deed declaration:")
+    show text_contains(source, "deed")
+
+    println("Contains println:")
+    show text_contains(source, "println")
+
+    println("Contains collection functions:")
+    show text_contains(source, "array_push")
+
+    println("Contains mathematical operators:")
+    show text_contains(source, "+")
+
+    println("")
+    println("[PHASE 5] TOKEN SAMPLE VALIDATION")
+    println("------------------------------------------------------------")
+
+    println("First token:")
+    show tokens[0]
+
+    println("Second token:")
+    show tokens[1]
+
+    println("Third token:")
+    show tokens[2]
+
+    println("Fourth token:")
+    show tokens[3]
+
+    println("Fifth token:")
+    show tokens[4]
+
+    println("Last token:")
+    show tokens[total_tokens - 1]
+
+    println("")
+    println("[PHASE 6] LEXER REPORT")
+    println("------------------------------------------------------------")
+
+    println("Source initialization : COMPLETED")
+    println("Whitespace splitting  : COMPLETED")
+    println("Token array creation  : COMPLETED")
+    println("Token count           : COMPLETED")
+    println("Keyword presence      : CHECKED")
+    println("Source measurements   : COMPLETED")
+
+    println("")
+    println("============================================================")
+    println("             BHASA B LEXER EXECUTION FINISHED")
+    println("============================================================")
+  |>

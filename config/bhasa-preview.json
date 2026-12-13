@@ -1,0 +1,10 @@
+{
+  "name": "BHASA B",
+  "version": "0.1.0",
+  "channel": "Preview",
+  "architecture": "windows-x64",
+  "formatVersion": 1,
+  "optimization": "O1",
+  "sourceExtension": ".bhasa",
+  "bytecodeExtension": ".bbc"
+}

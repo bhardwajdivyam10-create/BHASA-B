@@ -1,0 +1,20 @@
+module control_test
+
+use Core
+
+deed choose(value: Integer) -> Integer
+  <|
+    when value > 0
+      <|
+        yield 1
+      |>
+    otherwise
+      <|
+        yield 0
+      |>
+  |>
+
+main
+  <|
+    show choose(5)
+  |>

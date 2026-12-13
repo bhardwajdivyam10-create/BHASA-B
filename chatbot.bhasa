@@ -1,0 +1,41 @@
+module chatbot
+
+use Core
+
+main
+  <|
+    println("==============================")
+    println("       BHASA B CHATBOT")
+    println("==============================")
+    println("Namaste! Main BHASA Bot hoon.")
+    println("Exit ke liye bye likho.")
+
+    bind running: Boolean <- true
+
+    when running
+      <|
+        println("")
+        println("You:")
+        bind message: String <- input()
+
+        when message == "hello"
+          <| println("Bot: Hello! Kaise ho?") |>
+        otherwise
+          <|
+            when message == "hi"
+              <| println("Bot: Namaste!") |>
+            otherwise
+              <|
+                when message == "how are you"
+                  <| println("Bot: Main badhiya hoon!") |>
+                otherwise
+                  <|
+                    when message == "bye"
+                      <| println("Bot: Goodbye!") |>
+                    otherwise
+                      <| println("Bot: Interesting! Mujhe aur batao.") |>
+                  |>
+              |>
+          |>
+      |>
+  |>

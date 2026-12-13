@@ -1,0 +1,80 @@
+module students
+
+use Core
+use Collections
+use Filesystem
+
+main
+  <|
+    bind names: Array<String> <- ["Aarav", "Diya", "Kabir"]
+    bind marks: Array<Integer> <- [85, 92, 67]
+
+    println("===== BHASA B STUDENT MANAGEMENT =====")
+    println("1. View Students")
+    println("2. Add Student")
+    println("3. Search Student")
+    println("4. Delete Student")
+    println("5. Save Records")
+
+    println("Enter choice:")
+    bind choice: Integer <- to_integer(input())
+
+    when choice == 1
+      <|
+        println("===== ALL STUDENTS =====")
+        show array_size(names)
+        show names[0]
+        show marks[0]
+        show names[1]
+        show marks[1]
+        show names[2]
+        show marks[2]
+      |>
+    otherwise
+      <|
+        when choice == 2
+          <|
+            println("Enter student name:")
+            bind new_name: String <- input()
+            println("Enter marks:")
+            bind new_marks: Integer <- to_integer(input())
+
+            array_push(names, new_name)
+            array_push(marks, new_marks)
+
+            println("Student added successfully!")
+          |>
+        otherwise
+          <|
+            when choice == 3
+              <|
+                println("Enter student name to search:")
+                bind search_name: String <- input()
+                show array_index_of(names, search_name)
+              |>
+            otherwise
+              <|
+                when choice == 4
+                  <|
+                    println("Enter student index to delete:")
+                    bind index: Integer <- to_integer(input())
+                    array_remove(names, index)
+                    array_remove(marks, index)
+                    println("Delete operation completed.")
+                  |>
+                otherwise
+                  <|
+                    when choice == 5
+                      <|
+                        fs_write("students-data.txt", "BHASA B STUDENT DATABASE")
+                        println("Records saved.")
+                      |>
+                    otherwise
+                      <|
+                        println("Invalid choice.")
+                      |>
+                  |>
+              |>
+          |>
+      |>
+  |>

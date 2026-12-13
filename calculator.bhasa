@@ -1,0 +1,42 @@
+module calculator
+
+use Core
+use Math
+
+main
+  <|
+    println("================================")
+    println("       BHASA B CALCULATOR")
+    println("================================")
+
+    println("Enter first number:")
+    bind a: Integer <- to_integer(input())
+
+    println("Enter second number:")
+    bind b: Integer <- to_integer(input())
+
+    println("")
+    println("========== RESULTS ==========")
+
+    println("Addition:")
+    show a + b
+
+    println("Subtraction:")
+    show a - b
+
+    println("Multiplication:")
+    show a * b
+
+    println("Division:")
+    when b != 0
+      <|
+        show a / b
+      |>
+    otherwise
+      <|
+        println("Cannot divide by zero")
+      |>
+
+    println("============================")
+    println("BHASA B Calculator finished!")
+  |>

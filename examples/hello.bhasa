@@ -1,0 +1,14 @@
+module greeting
+
+bind title: String <- "BHASA B"
+
+deed greet(name: String) -> String
+  <|
+    yield "Namaste " + name
+  |>
+
+main
+  <|
+    repeat 3
+      <| show greet("B") |>
+  |>

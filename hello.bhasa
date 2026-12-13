@@ -1,0 +1,8 @@
+module hello
+
+use Core
+
+main
+  <|
+    println("Hello, World!")
+  |>

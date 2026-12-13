@@ -1,0 +1,33 @@
+module selfhost_lexer
+
+use Core
+use Text
+
+deed scan(source: String, position: Integer) -> Integer
+  <|
+    when position < text_length(source)
+      <|
+        bind current: String <- text_slice(source, position, 1)
+        println("CHARACTER:")
+        show current
+        yield scan(source, position + 1)
+      |>
+    otherwise
+      <|
+        yield position
+      |>
+  |>
+
+main
+  <|
+    bind source: String <- "module hello main bind age Integer age 15"
+    println("BHASA B CHARACTER SCANNER")
+    println("SOURCE:")
+    show source
+
+    println("SCANNING:")
+    bind total: Integer <- scan(source, 0)
+
+    println("SCANNED CHARACTERS:")
+    show total
+  |>

@@ -1,0 +1,36 @@
+module stdlib_demo
+
+use Core
+use Math
+use Text
+use Collections
+use Filesystem
+use Time
+use Random
+use System
+use Testing
+
+main
+  <|
+    println("BHASA B Standard Library")
+    show math_abs(7)
+    show math_sqrt(16.0)
+    show text_upper("namaste")
+    show text_contains("BHASA B", "B")
+
+    bind numbers: Array<Integer> <- [3, 1, 2]
+    bind sorted: Array<Integer> <- array_sort(numbers)
+    show sorted[0]
+
+    random_seed(42)
+    show random_integer(1, 6)
+    show system_platform()
+    show time_now() > 0
+
+    fs_write("stdlib-output.txt", "BHASA B")
+    show fs_read("stdlib-output.txt")
+
+    test_register("stdlib example")
+    test_assert(fs_exists("stdlib-output.txt"))
+    test_report()
+  |>

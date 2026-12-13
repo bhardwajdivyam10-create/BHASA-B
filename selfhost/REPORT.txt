@@ -1,0 +1,18 @@
+﻿BHASA B SELF-HOSTING PREPARATION
+================================
+
+Audit: completed
+Architecture documentation: created
+Compiler module structure: created
+Existing compiler: preserved
+Existing runtime: preserved
+
+IMPORTANT:
+The new lexer, parser, semantic analyzer, IR, optimizer,
+bytecode generator and self-hosting compiler are NOT yet
+implemented by this preparation script.
+
+See:
+selfhost\AUDIT.txt
+selfhost\ARCHITECTURE.md
+selfhost\compiler\
