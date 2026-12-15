@@ -1,177 +1,121 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BHASA-B is an independently designed programming language and compiler project created by Divyam Bhardwaj.">
-<title>BHASA-B | Independent Programming Language</title>
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="BHASA-B - Independent programming language created by Divyam Bhardwaj.">
+<title>BHASA-B | Build Beyond Limits</title>
 <style>
-:root{color-scheme:dark;--bg:#080d19;--panel:#111b30;--line:#273653;--text:#edf3ff;--muted:#a9b8d0;--blue:#8eabff;--accent:#648bff}
+:root{--bg:#080b16;--panel:#111a2e;--text:#edf3ff;--muted:#a0aec8;--cyan:#53e0dc;--blue:#6ea8ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;line-height:1.7}
-a{color:var(--blue)}
-header{position:sticky;top:0;z-index:5;background:#080d19ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:15px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:24px;font-weight:800;color:var(--blue);letter-spacing:1px}
-nav{display:flex;flex-wrap:wrap;gap:18px}
-nav a{text-decoration:none;color:var(--muted);font-size:14px}
-nav a:hover{color:white}
-.hero{padding:95px 7% 85px;background:radial-gradient(ellipse at 75% 20%,#243c70 0%,#111d37 40%,#0b1223 78%)}
-.kicker{color:#a9c0ff;font-weight:700;letter-spacing:2px;font-size:13px}
-h1{font-size:clamp(45px,8vw,82px);line-height:1.08;margin:20px 0}
-.hero p{max-width:720px;font-size:18px;color:#c4d0e4}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;text-decoration:none;background:var(--accent);color:white;padding:12px 19px;border-radius:9px;font-weight:700}
-.btn.secondary{background:transparent;border:1px solid #526b9a}
-.status{display:inline-block;padding:6px 12px;border-radius:20px;background:#1c3155;color:#c3d5ff;font-size:13px}
-section{padding:65px 7%;border-bottom:1px solid #1d2a41}
-h2{font-size:30px;color:var(--blue);margin-top:0}
-h3{margin-top:0}
-p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px}
-.card p{margin-bottom:0}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#050914;border:1px solid var(--line);padding:20px;border-radius:12px;color:#b9ceff;overflow-x:auto}
-code{font-family:Consolas,monospace}
-.steps{padding-left:22px;color:var(--muted)}
-.steps li{margin:10px 0}
-.note{border-left:3px solid var(--accent);padding:12px 17px;background:#101a2d;border-radius:5px;color:var(--muted)}
-footer{padding:35px 7%;color:#8799b6}
-.small{font-size:13px;color:#8799b6}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding-top:65px}}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,#164a8655,transparent 38%),radial-gradient(circle at 90% 40%,#12645b35,transparent 38%)}
+nav{position:sticky;top:0;background:#080b16e8;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff18;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}.logo span{color:var(--cyan)}
+nav a,.links a{color:var(--muted);text-decoration:none;margin-left:20px}
+nav a:hover{color:var(--cyan)}
+.hero{min-height:85vh;display:grid;place-content:center;text-align:center;padding:65px 20px}
+.tag{color:var(--cyan);letter-spacing:3px;font-size:12px;border:1px solid #53e0dc66;border-radius:30px;padding:8px 17px;display:inline-block;margin:auto}
+h1{font-size:clamp(55px,10vw,110px);line-height:1.1;margin:22px 0}
+.gradient{background:linear-gradient(90deg,#fff,var(--blue),var(--cyan));background-clip:text;color:transparent}
+.hero p{max-width:690px;margin:auto;color:var(--muted);font-size:18px}
+.buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin:30px}
+.btn{padding:12px 23px;border-radius:9px;border:1px solid #ffffff30;text-decoration:none;color:white;transition:.25s}
+.btn.primary{background:linear-gradient(100deg,#397bdb,#159e9b);border:0}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #368bce44}
+.terminal{max-width:650px;width:90%;margin:15px auto;background:#080d1b;border:1px solid #ffffff25;border-radius:13px;text-align:left;overflow:hidden}
+.terminal header{padding:12px 17px;border-bottom:1px solid #ffffff20;color:var(--cyan)}
+pre{padding:15px 22px;color:#b9d7ff;overflow:auto;font-size:14px}
+section{padding:80px 8%;max-width:1250px;margin:auto}
+.heading{text-align:center;margin-bottom:40px}
+.heading h2{font-size:clamp(30px,5vw,45px);margin:0}
+.heading p,.card p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{padding:24px;border:1px solid #ffffff18;border-radius:15px;background:linear-gradient(140deg,#14213a,#0d1425);transition:.3s;opacity:0;transform:translateY(25px)}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{border-color:var(--cyan);transform:translateY(-5px)}
+.card h3{margin-bottom:7px}.symbol{font-size:27px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center}
+.flow span{background:#14213a;padding:12px 16px;border:1px solid #397bdb77;border-radius:9px}
+.flow b{color:var(--cyan)}
+.code{background:#080d1b;border:1px solid #ffffff20;border-radius:12px;overflow:hidden}
+.code header{padding:10px 18px;color:var(--cyan);border-bottom:1px solid #ffffff20}
+.cta{text-align:center;padding:45px 20px;border-radius:18px;background:linear-gradient(120deg,#10274a,#103b3a);border:1px solid #ffffff20}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:35px;color:var(--muted);border-top:1px solid #ffffff18}
+footer a{color:var(--cyan)}
+@media(max-width:650px){.links{display:none}section{padding:60px 6%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal,.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">BHASA-B</div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#features">Features</a>
-    <a href="#architecture">Architecture</a>
-    <a href="#install">Installation</a>
-    <a href="#roadmap">Roadmap</a>
-  </nav>
-</header>
-
+<nav>
+ <div class="logo">BHASA<span>-B</span></div>
+ <div class="links">
+  <a href="#about">About</a><a href="#features">Features</a><a href="#architecture">Architecture</a><a href="#start">Get Started</a>
+ </div>
+</nav>
 <main>
-<div class="hero">
-  <div class="kicker">INDEPENDENT PROGRAMMING LANGUAGE PROJECT</div>
-  <h1>A Language.<br>A Compiler.<br>A Beginning.</h1>
-  <p>BHASA-B is an independently designed programming language with its own syntax, compiler pipeline, intermediate representation, bytecode system and virtual machine.</p>
-  <p><span class="status">Development version v0.2.1</span></p>
-  <div class="actions">
-    <a class="btn" href="https://github.com/bhardwajdivyam10-create/BHASA-B/releases">View Releases</a>
-    <a class="btn secondary" href="https://github.com/bhardwajdivyam10-create/BHASA-B">Explore Source Code</a>
-  </div>
-  <p class="small">The v0.2.1 source update is on GitHub. Check Releases for published binary packages.</p>
-</div>
-
-<section id="about">
-  <h2>About BHASA-B</h2>
-  <p>BHASA-B is an early-stage general-purpose programming language project. Its compiler is implemented in C++20. The language has its own syntax, typed intermediate representation, bytecode and runtime.</p>
-  <p><strong>Creator:</strong> Divyam Bhardwaj, independent student developer from India.</p>
-  <p>BHASA-B is experimental and is not yet intended as a production replacement for established languages.</p>
-</section>
-
-<section id="features">
-  <h2>Current Capabilities</h2>
-  <div class="grid">
-    <div class="card"><h3>Compiler Frontend</h3><p>Lexer, parser, syntax tree and semantic analysis.</p></div>
-    <div class="card"><h3>Type System</h3><p>Typed declarations and type checking infrastructure.</p></div>
-    <div class="card"><h3>BAND-IR</h3><p>Intermediate representation, verification and optimization pipeline.</p></div>
-    <div class="card"><h3>Bytecode and VM</h3><p>Bytecode generation, verification and virtual-machine execution.</p></div>
-    <div class="card"><h3>Data and Collections</h3><p>Strings, arrays, maps, sets and records.</p></div>
-    <div class="card"><h3>Input and Output</h3><p>Console output and interactive text input.</p></div>
-    <div class="card"><h3>BHASA Shell</h3><p>Interactive shell with variable and expression support.</p></div>
-    <div class="card"><h3>Example Programs</h3><p>Calculator, chatbot and other sample programs.</p></div>
-  </div>
-  <p class="note">Windows verification: 9 of 9 automated test suites passed on the v0.2.1 corrected source build. Interactive input and calculator examples were also tested.</p>
-</section>
-
-<section id="architecture">
-  <h2>Compiler Architecture</h2>
-  <pre>BHASA-B Source Code
-        |
-       Lexer
-        |
-   Parser / AST
-        |
- Semantic Analysis
-        |
-   Type Checking
-        |
-     BAND-IR
-        |
-    Optimizer
-        |
- Bytecode Generator
-        |
- Bytecode Verifier
-        |
- Virtual Machine
-        |
-      Runtime</pre>
-  <h2>Example Program</h2>
-  <pre>module hello
+<section class="hero">
+ <span class="tag">INDEPENDENT PROGRAMMING LANGUAGE</span>
+ <h1><span class="gradient">BHASA-B</span></h1>
+ <p>A new language. An independent architecture. A growing ecosystem. Designed and developed with C++20.</p>
+ <div class="buttons">
+  <a class="btn primary" href="https://github.com/bhardwajdivyam10-create/BHASA-B/releases">Explore Releases ↗</a>
+  <a class="btn" href="https://github.com/bhardwajdivyam10-create/BHASA-B">Source Code ↗</a>
+ </div>
+ <div class="terminal">
+  <header>● ● ● &nbsp; hello.bhasa</header>
+  <pre><code>module hello
 use Core
 
 main
 &lt;|
     println("Hello, World!")
-|&gt;</pre>
-  <h2>Interactive Shell Example</h2>
-  <pre>BHASA&gt; bind x: Integer &lt;- 10
-......&gt; show x + 5
-15</pre>
+|&gt;</code></pre>
+ </div>
 </section>
-
-<section id="install">
-  <h2>Windows Installation</h2>
-  <p>Download the Windows x64 binary ZIP from the GitHub Releases page when the corresponding release asset is available.</p>
-  <ol class="steps">
-    <li>Open the <a href="https://github.com/bhardwajdivyam10-create/BHASA-B/releases">BHASA-B Releases page</a>.</li>
-    <li>Download the Windows x64 ZIP for the release you want.</li>
-    <li>Extract the ZIP to a folder.</li>
-    <li>Open PowerShell in the extracted folder.</li>
-    <li>Use the compiler executable inside the package's <code>bin</code> directory.</li>
-  </ol>
-  <pre>.\bin\bhasa.exe run-source examples\hello.bhasa</pre>
-  <p>To start the interactive shell, use:</p>
-  <pre>.\bin\bhasa-shell.exe</pre>
-  <p class="small">The exact files and folder names depend on the published release archive. Follow the included INSTALL.md if its layout differs.</p>
-
-  <h2>Build from Source</h2>
-  <p>Requirements: Windows, an MSVC C++20 build environment, CMake and Ninja.</p>
-  <pre>cmake -S . -B build -G Ninja
-cmake --build build
-ctest --test-dir build --output-on-failure</pre>
-  <p><a href="https://github.com/bhardwajdivyam10-create/BHASA-B/blob/master/INSTALL.md">Read the installation guide</a>.</p>
-  <div class="actions">
-    <a class="btn" href="https://github.com/bhardwajdivyam10-create/BHASA-B/releases">Downloads and Releases</a>
-    <a class="btn secondary" href="https://github.com/bhardwajdivyam10-create/BHASA-B/archive/refs/heads/master.zip">Source Snapshot ZIP</a>
-  </div>
+<section id="about" class="reveal">
+ <div class="heading"><h2>Built with an independent vision.</h2><p>Designed to grow into a general-purpose programming language.</p></div>
+ <p style="max-width:800px;text-align:center;margin:auto;color:var(--muted)">BHASA-B is an independently designed programming language. Its implementation includes a lexer, parser, semantic analysis, type system, BAND-IR, optimization, bytecode generation and a virtual machine.</p>
 </section>
+<section id="features">
+ <div class="heading reveal"><h2>Language Architecture</h2><p>The foundations of BHASA-B.</p></div>
+ <div class="grid">
+  <article class="card"><div class="symbol">⌘</div><h3>Frontend</h3><p>Lexer, parser, AST and semantic analysis.</p></article>
+  <article class="card"><div class="symbol">◇</div><h3>Type System</h3><p>Typed language structures and static checks.</p></article>
+  <article class="card"><div class="symbol">⚡</div><h3>BAND-IR</h3><p>Intermediate representation, verification and optimization.</p></article>
+  <article class="card"><div class="symbol">▣</div><h3>Virtual Machine</h3><p>Bytecode execution and runtime.</p></article>
+  <article class="card"><div class="symbol">▤</div><h3>Collections</h3><p>Arrays, maps, sets and records.</p></article>
+  <article class="card"><div class="symbol">⌁</div><h3>Data Tools</h3><p>Explore the evolving data utilities and modules.</p></article>
+ </div>
+</section>
+<section id="architecture" class="reveal">
+ <div class="heading"><h2>Compiler Pipeline</h2><p>A simplified view of the compilation process.</p></div>
+ <div class="flow"><span>Source</span><b>→</b><span>Lexer</span><b>→</b><span>Parser</span><b>→</b><span>AST</span><b>→</b><span>Semantic Analysis</span><b>→</b><span>BAND-IR</span><b>→</b><span>Optimizer</span><b>→</b><span>Bytecode</span><b>→</b><span>BVM</span></div>
+</section>
+<section id="start" class="reveal">
+ <div class="heading"><h2>Write Your First Program</h2><p>Start with a simple BHASA-B program.</p></div>
+ <div class="code"><header>hello.bhasa</header><pre><code>module hello
+use Core
 
-<section id="roadmap">
-  <h2>Development Roadmap</h2>
-  <div class="grid">
-    <div class="card"><h3>v0.3</h3><p>Standard-library improvements and application support.</p></div>
-    <div class="card"><h3>v0.4</h3><p>Developer tools, diagnostics and debugging support.</p></div>
-    <div class="card"><h3>v0.5</h3><p>Package and module ecosystem.</p></div>
-    <div class="card"><h3>v1.0</h3><p>Stable specification, runtime and compatibility goals.</p></div>
-    <div class="card"><h3>Future</h3><p>Self-hosting compiler research and development.</p></div>
-  </div>
-  <p class="small">Roadmap items are goals, not claims of currently available features.</p>
+main
+&lt;|
+    println("Hello, World!")
+|&gt;</code></pre></div>
+ <div class="buttons"><a class="btn primary" href="https://github.com/bhardwajdivyam10-create/BHASA-B/releases">Download Releases ↗</a><a class="btn" href="https://github.com/bhardwajdivyam10-create/BHASA-B/blob/master/README.md">Documentation ↗</a></div>
+</section>
+<section id="creator" class="reveal">
+ <div class="cta"><h2>Build Beyond Limits.</h2><p>Created by Divyam Bhardwaj · India</p><a class="btn primary" href="https://github.com/bhardwajdivyam10-create/BHASA-B">Explore on GitHub ↗</a></div>
 </section>
 </main>
-
-<footer>
-  <strong>BHASA-B</strong>
-  <p>Independently designed and developed by Divyam Bhardwaj · India.</p>
-  <p><a href="https://github.com/bhardwajdivyam10-create/BHASA-B">GitHub Repository</a> · <a href="https://github.com/bhardwajdivyam10-create/BHASA-B/releases">Releases</a></p>
-  <p class="small">Experimental programming language project. Copyright belongs to the respective project author and contributors under the repository's license.</p>
-</footer>
-
+<footer><div class="logo">BHASA<span>-B</span></div><p>Independent programming language project · © 2026</p><a href="https://github.com/bhardwajdivyam10-create/BHASA-B">GitHub Repository</a></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.card').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
