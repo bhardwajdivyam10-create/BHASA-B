@@ -50,6 +50,60 @@ footer a{color:var(--cyan)}
 @media(max-width:650px){.links{display:none}section{padding:60px 6%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal,.card{opacity:1;transform:none}}
 </style>
+<style id="bhasa-animation">
+:root { scroll-behavior:smooth; }
+body {
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 15% 15%,rgba(59,130,246,.13),transparent 32%),
+    radial-gradient(circle at 85% 75%,rgba(139,92,246,.12),transparent 35%);
+}
+@keyframes bhasaFadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes bhasaFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-12px); }
+}
+@keyframes bhasaGlow {
+  0%,100% { box-shadow:0 0 15px rgba(59,130,246,.12); }
+  50% { box-shadow:0 0 32px rgba(59,130,246,.32); }
+}
+body > * { animation:bhasaFadeUp .7s ease both; }
+header, nav { animation:bhasaFadeUp .8s ease both; }
+h1 { animation:bhasaFadeUp 1s ease both; }
+button, a, .card, section, article {
+  transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+button:hover, .card:hover, article:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 35px rgba(59,130,246,.16);
+}
+.bhasa-animated {
+  animation:bhasaFloat 5s ease-in-out infinite;
+}
+.bhasa-glow {
+  animation:bhasaGlow 3s ease-in-out infinite;
+}
+.bhasa-reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.bhasa-reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .bhasa-reveal { opacity:1; transform:none; }
+}
+</style>
 </head>
 <body>
 <nav>
@@ -117,5 +171,29 @@ main
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal,.card').forEach(el=>observer.observe(el));
 </script>
+<script id="bhasa-animation-script">
+(() => {
+  const items = document.querySelectorAll("section, article, .card");
+  items.forEach(item => item.classList.add("bhasa-reveal"));
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.12 });
+    items.forEach(item => observer.observe(item));
+  } else {
+    items.forEach(item => item.classList.add("visible"));
+  }
+
+  const heading = document.querySelector("h1");
+  if (heading) heading.classList.add("bhasa-animated");
+})();
+</script>
 </body>
 </html>
+
